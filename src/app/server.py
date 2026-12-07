@@ -37,14 +37,13 @@ def api_chat(req: ChatRequest) -> JSONResponse:
     try:
         result: dict[str, Any] = chat(req.query, top_k=top_k)
         return JSONResponse(content=result)
-    except Exception as exc:
+    except Exception:
         return JSONResponse(
             status_code=503,
             content={
                 "status": "error",
                 "query": req.query,
                 "message": "Movie Buddy is momentarily busy. Please try again in a few seconds.",
-                "detail": str(exc),
                 "picks": [],
                 "relaxation_suggestions": [],
             },
