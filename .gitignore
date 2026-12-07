@@ -1,0 +1,26 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Python virtual environments
+.venv/
+venv/
+env/
+
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Local vector database & generated artifacts (keep data/chroma/ for Render)
+chroma_db/
+!data/chroma/
+!data/chroma/**
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
